@@ -44,7 +44,7 @@ Add `ssf-fs.c` and `ssf-fs.h` to the project. The interface depends on `everdriv
 
 ### `ROM_mode ssf_init(u8 cache_reset);`
 
-Initializes the interface and selects the operating modes.
+Initializes the interface and selects the operating modes. Call it only once, at the start of the game.
 
 Returns `ROM_MODE_FS` if Mega EverDrive PRO is detected and file access is initialized successfully, otherwise returns `ROM_MODE_STD`.
 
@@ -78,6 +78,7 @@ static u8 save_buff[256];
 
 void game_init() {
 
+    //ssf_init must be called only once, at the start of the game.
     //always reset the cache, unless it is a cold start for sure
     if (ssf_init(1) == ROM_MODE_FS) {
         //Mega EverDrive PRO detected, banks are loaded from the SD card
