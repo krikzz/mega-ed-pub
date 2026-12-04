@@ -1,6 +1,6 @@
 # Extended-SSF Mapper
 
-The Extended-SSF mapper provides eight configurable 512 KiB cartridge memory windows and supports up to **32 banks of 512 KiB**, for a total addressable memory capacity of **16 MiB**. Bank indices range from `0` to `31`.
+The Extended-SSF mapper provides eight configurable 512 KiB cartridge memory slots and supports up to **32 banks of 512 KiB**, for a total addressable memory capacity of **16 MiB**. Bank indices range from `0` to `31`.
 
 **Backup RAM is mapped to bank 31**, the last bank.
 
@@ -8,18 +8,18 @@ To activate the Extended-SSF mapper, replace the standard "SEGA MEGA DRIVE" stri
 
 ## Cartridge Memory Map
 
-The cartridge address space contains eight 512 KiB windows. Each window maps to the memory bank selected by its corresponding control register.
+The cartridge address space contains eight 512 KiB slots. Each slot maps to the memory bank selected by its corresponding control register.
 
-| Address range | Window | Control register |
+| Address range | Slot | Control register |
 | --- | --- | --- |
-| `0x000000–0x07FFFF` | `WIN0` | `CTRL0` |
-| `0x080000–0x0FFFFF` | `WIN1` | `CTRL1` |
-| `0x100000–0x17FFFF` | `WIN2` | `CTRL2` |
-| `0x180000–0x1FFFFF` | `WIN3` | `CTRL3` |
-| `0x200000–0x27FFFF` | `WIN4` | `CTRL4` |
-| `0x280000–0x2FFFFF` | `WIN5` | `CTRL5` |
-| `0x300000–0x37FFFF` | `WIN6` | `CTRL6` |
-| `0x380000–0x3FFFFF` | `WIN7` | `CTRL7` |
+| `0x000000–0x07FFFF` | `SLOT0` | `CTRL0` |
+| `0x080000–0x0FFFFF` | `SLOT1` | `CTRL1` |
+| `0x100000–0x17FFFF` | `SLOT2` | `CTRL2` |
+| `0x180000–0x1FFFFF` | `SLOT3` | `CTRL3` |
+| `0x200000–0x27FFFF` | `SLOT4` | `CTRL4` |
+| `0x280000–0x2FFFFF` | `SLOT5` | `CTRL5` |
+| `0x300000–0x37FFFF` | `SLOT6` | `CTRL6` |
+| `0x380000–0x3FFFFF` | `SLOT7` | `CTRL7` |
 
 ## Control Registers
 
@@ -34,7 +34,7 @@ The cartridge address space contains eight 512 KiB windows. Each window maps to 
 | `0xA130FC` | `CTRL6` | `........ ...RRRRR` |
 | `0xA130FE` | `CTRL7` | `........ ...RRRRR` |
 
-Each `CTRLx` register selects the 512 KiB memory bank mapped to the corresponding `WINx` window. `CTRL0` also provides additional control functions.
+Each `CTRLx` register selects the 512 KiB memory bank mapped to the corresponding `SLOTx`. `CTRL0` also provides additional control functions.
 
 All control registers are **write-only** and accept **16-bit writes only**.
 
